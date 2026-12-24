@@ -1,0 +1,7 @@
+compilation,quantity,series,median_conditions,value,lo,hi
+independent,"median loss, hottest condition",22,5.0,0.0,0.0,0.030990933644576276
+independent,"median loss, random condition",22,5.0,0.2696870156983383,0.1463649736613732,0.37052367165079025
+independent,"pairs ordered correctly by temperature, then S/B",22,5.0,0.8537495755878108,0.7375760436118891,0.9254741833955805
+main,"median loss, hottest condition",17,6.0,0.02460546410996102,0.0,0.10353287536800801
+main,"median loss, random condition",17,6.0,0.32500320389593745,0.2349624060150376,0.5078284815106215
+main,"pairs ordered correctly by temperature, then S/B",17,6.0,0.7955404273305158,0.6565677649941672,0.90622362171074

@@ -1,0 +1,5 @@
+compilation,correct,size,median
+main,False,66,1.5966666666666665
+main,True,407,3.8462499999999995
+independent,False,87,1.7843569646875865
+independent,True,202,4.981261051998812

@@ -1,0 +1,6 @@
+,H2,CH4,CO2,CO,mean
+Li2023 protocol (single 80/20 split),0.845,0.854,0.815,0.842,0.839
+"same GBR, 50 random 80/20 splits (mean)",0.809,0.737,0.709,0.701,0.739
+"same GBR, 50 random 80/20 splits (5th pct)",0.7,0.484,0.438,0.483,0.526
+"same GBR, leave-series-out pooled (all rows)",0.228,0.053,-0.093,0.331,0.13
+"same GBR, leave-series-out pooled (admissible rows)",0.331,-0.216,-0.222,0.502,0.099

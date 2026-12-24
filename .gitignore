@@ -1,0 +1,8 @@
+# input data are downloaded from their sources (see README)
+data/*
+!data/README.md
+figures/
+__pycache__/
+*.pyc
+# large files with one row per prediction, written by 06 and 07
+results/*fewshot_preds.csv
