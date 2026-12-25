@@ -1,7 +1,7 @@
-"""Style of the main figures (Figs 1-6): drawn at the printed width of 146 mm with 8 pt regular Arial.
+"""Style of all figures (Figs 1-6 and S1-S10): drawn at the printed width of 146 mm with 8 pt regular Arial.
 
 All positions are given in mm from the upper left corner of the canvas, so nothing is rescaled after drawing. The colours
-are those of figstyle.py, which the supplementary figures use."""
+come from figstyle.py."""
 import os
 import matplotlib.pyplot as plt
 from matplotlib.transforms import Bbox
@@ -36,10 +36,10 @@ class Canvas:
         return self.fig.legend(handles=handles, loc=loc, bbox_to_anchor=(x / W, 1 - y / self.h), **({"labels": labels} if labels else {}), **kw)
 
     def save(self, folder):
-        out = FIGDIR / folder; (out / "subfigures").mkdir(parents=True, exist_ok=True); dpi = int(os.environ.get("DPI", "600"))
+        out, sub = FIGDIR / folder, bool(os.environ.get("SUB") and self.boxes); (out / "subfigures" if sub else out).mkdir(parents=True, exist_ok=True); dpi = int(os.environ.get("DPI", "600"))
         for e in ("png", "pdf"):
             self.fig.savefig(out / f"{folder}.{e}", dpi=dpi, facecolor="white")
-            if os.environ.get("SUB"):
+            if sub:
                 for k, (a, b, c, d) in self.boxes.items(): self.fig.savefig(out / "subfigures" / f"{folder.split('_')[0]}_{k}.{e}", dpi=dpi, facecolor="white", bbox_inches=Bbox([[a / 25.4, (self.h - d) / 25.4], [c / 25.4, (self.h - b) / 25.4]]))
         plt.close(self.fig)
 
