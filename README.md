@@ -51,7 +51,7 @@ python scripts/30_selection_reference.py         # highest-temperature rule, ran
 python scripts/31_nested_without_study.py        # variance components without one study
 ```
 
-Steps 08 and 09 evaluate additional inputs and the expected effect of shrinkage, and step 16 repeats the calibration with alternative data choices, for example `python scripts/16_sensitivity.py base cond_mean group_0.5`. The figures are drawn with `fig01_data_and_design.py` to `fig06_operating_response.py` and `figs_supplementary.py`, and are saved in `figures/`.
+Steps 08 and 09 evaluate additional inputs and the expected effect of shrinkage, and step 16 repeats the calibration with alternative data choices, for example `python scripts/16_sensitivity.py base cond_mean group_0.5`. The figures are drawn with `fig01_data_and_design.py` to `fig06_operating_response.py` (style in `figstyle_main.py`, 146 mm wide) and `figs_supplementary.py` (style in `figstyle.py`), and are saved in `figures/`.
 
 ## Contents
 
