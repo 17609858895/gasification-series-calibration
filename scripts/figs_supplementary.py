@@ -44,15 +44,15 @@ def s3():
 NM = {"GBDT": "Gradient boosting", "RF": "Random forest", "ExtraTrees": "Extremely randomised trees", "HistGB": "Histogram gradient boosting", "DT": "Decision tree", "LR": "Linear regression", "KNN": "Nearest neighbours", "MLP": "Neural network", "KRR": "Kernel ridge", "SVR": "Support vector", "GPR": "Gaussian process", "PLS": "Partial least squares", "BayesRidge": "Bayesian ridge", "ElasticNet": "Elastic net"}
 def s4():
     b = pd.read_csv(RES / "bench_pooled_summary_adm.csv").query("feat == 'raw'"); p = {s: b[b.scheme == s].set_index("model") for s in ("random", "group")}; o = p["random"].sort_values("meanR2", ascending=False).index; C4 = GAS + ["meanR2"]; M = np.hstack([p["random"].loc[o, C4], p["group"].loc[o, C4]]); D = pd.read_csv(RES / "syngas_decomp.csv").query("model == 'Stack' and part == 'total'").groupby(["scheme", "target"]).value.mean(); M = np.vstack([M, [*[D["random", g] for g in GAS], D["random"].mean(), *[D["group", g] for g in GAS], D["group"].mean()]]); nm = list(o) + ["Super learner"]
-    C = Canvas(186); C.letter("a", 0, 0); a = C.ax(41, 5, 104.5, 103.5); a.imshow(np.clip(M, -1, 1), cmap=div_cmap(), vmin=-1, vmax=1, aspect="auto")
+    C = Canvas(188.5); C.letter("a", 0, 0); a = C.ax(41, 5, 104.5, 103.5); a.imshow(np.clip(M, -1, 1), cmap=div_cmap(), vmin=-1, vmax=1, aspect="auto")
     for i in range(M.shape[0]):
         for j in range(M.shape[1]): a.text(j, i + .04, (f"{M[i, j]:.2f}" if M[i, j] > -9.95 else f"{M[i, j]:.1f}").replace("-", "\u2212"), ha="center", va="center")
     a.set_yticks(range(len(nm))); a.set_yticklabels([NM.get(n, n) for n in nm]); a.set_xticks(range(10)); a.set_xticklabels([GAS_LABEL[g] for g in GAS + ["mean"]] * 2); a.axvline(4.5, color=INK, lw=1); a.axhline(len(nm) - 1.5, color=INK, lw=.8); finish(a, x=False, y=False); [C.text(41 + 10.45 * x, .8, t) for x, t in ((2.5, "Random cross-validation"), (7.5, "Leave-series-out cross-validation"))]
     w = pd.read_csv(RES / "final_stack_weights_group.csv", index_col=0); B = ["CatBoost", "LightGBM", "XGBoost", "ExtraTrees", "RF", "KRR", "SVR", "GPR"]; C.letter("b", 0, 115.5); C.legend([FACE(c, NM.get(n, n)) for c, n in zip(PAL, B)], XL, 116.3, ncol=4, columnspacing=1.6)
     for i, g in enumerate(GAS):
-        x = C.ax((XL, XR)[i % 2], (128.5, 157)[i // 2], PW, 19.5); t = w.pivot_table(index="outer", columns=w.index, values=g)[B]; bot = np.zeros(len(t))
+        x = C.ax((XL, XR)[i % 2], (129.5, 159.5)[i // 2], PW, 19.5); t = w.pivot_table(index="outer", columns=w.index, values=g)[B]; bot = np.zeros(len(t))
         for c, n in zip(PAL, B): x.bar(range(1, len(t) + 1), t[n], bottom=bot, color=c, ec=INK, lw=.4, width=.86); bot += t[n].to_numpy()
-        x.set_ylim(0, 1); x.set_yticks([0, .5, 1]); x.set_yticklabels(["0", "0.5", "1"]); x.set_xlim(.3, len(t) + .7); x.set_xticks([1, 5, 10, 15]); finish(x, "Outer fold" if i > 1 else None, "Weight", x=False, y=False); x.set_title(GAS_LABEL[g], pad=2)
+        x.set_ylim(0, 1); x.set_yticks([0, .5, 1]); x.set_yticklabels(["0", "0.5", "1"]); x.set_xlim(.3, len(t) + .7); x.set_xticks([1, 5, 10, 15]); finish(x, "Outer fold" if i > 1 else None, "Weight", x=False, y=False); x.set_title(GAS_LABEL[g], pad=5)
     return C
 def s5():
     s = pd.read_csv(RES / "li2023_splits.csv"); C = Canvas(78); a = C.ax(XL, 7.5, 131.5, 64.5)
